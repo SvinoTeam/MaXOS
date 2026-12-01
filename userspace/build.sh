@@ -9,6 +9,7 @@ OBJCOPY="${OBJCOPY:-objcopy}"
 INC="$PROJECT_ROOT/include"
 CFLAGS="-std=gnu11 -m64 -ffreestanding -nostdinc -fno-pic -fno-pie -fno-stack-protector -mno-red-zone -mno-mmx -mno-sse -mno-sse2 -mno-3dnow -fno-asynchronous-unwind-tables -fno-builtin -Wall -Wextra -O2 -I$INC -I$SCRIPT_DIR"
 
+# If language :: c 
 echo "MaXOS Userspace Builder"
 build_max() {
     local name="$1"; shift
@@ -32,12 +33,12 @@ build_max() {
     printf "\\x$(printf '%02x' $((size & 255)))\\x$(printf '%02x' $(((size >> 8) & 255)))\\x$(printf '%02x' $(((size >> 16) & 255)))\\x$(printf '%02x' $(((size >> 24) & 255)))" >> "$out"
     cat "$SCRIPT_DIR/$name.raw" >> "$out"
     rm -f "${objs[@]}" "$SCRIPT_DIR/$name.elf" "$SCRIPT_DIR/$name.raw"
-    echo "Created $name.max ($size bytes of code/data)"
+    echo "Created $name.max [$size]"
 }
 
 build_max edit "$SCRIPT_DIR/lib/start.asm" "$SCRIPT_DIR/edit.c" "$SCRIPT_DIR/lib/stdio.c"
 
-# Keep compatibility with standalone assembly programs in userspace/.
+# If asm
 for src in "$SCRIPT_DIR"/*.asm; do
     [ -f "$src" ] || continue
     name=$(basename "$src" .asm)
@@ -46,9 +47,10 @@ done
 
 for f in "$SCRIPT_DIR"/*.max; do
     [ -f "$f" ] || continue
-    cp "$f" "$PROJECT_ROOT/initramfs/"
+    cp "$f" "$PROJECT_ROOT/initramfs/bin/"
 done
 if command -v cpio >/dev/null 2>&1; then
     ( cd "$PROJECT_ROOT/initramfs" && find . | LC_ALL=C sort | cpio -o -H newc --quiet ) > "$PROJECT_ROOT/initramfs.cpio"
 fi
 echo "Build complete"
+# eof

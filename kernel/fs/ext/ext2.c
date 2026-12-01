@@ -11,7 +11,7 @@ static ext2_superblock_t sb;
 
 void ext2_init(uint8_t drive) {
 	uint8_t buf[1024];
-	if (ata_read_sector(drive,2,1,buf)!=0) {
+	if (ata_read_sector(drive,2,2,buf)!=0) {
 		kprintf("Err, failed to read superblock.\n");
 		return;
 	}
@@ -43,7 +43,7 @@ int ext2_scan_all(void) {
             kprintf("drive %d \t\t\t\t\t\t\t \033[32mOK\033[0m\n", drive);
             found++;
         } else {
-            kprintf("Drive %d not ext2\t\t\t\t\t\t \033[33mWRN\033[0m\n", drive, sb->s_magic);
+            kprintf("Drive %d not ext2\t\t\t\t\t\t \033[33mWRN\033[0m\n", drive);
         }
     }
     

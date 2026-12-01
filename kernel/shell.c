@@ -981,7 +981,7 @@ static int fetch(int argc, char **argv) {
 }
 
 static int c_edit(int argc, char **argv) {
-    int pid = load_program_args("/edit.max", argc, argv);
+    int pid = load_program_args("/bin/edit.max", argc, argv);
     if (pid >= 0) {
         int code = 0;
         task_wait(pid, &code);

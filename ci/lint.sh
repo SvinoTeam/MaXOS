@@ -7,6 +7,10 @@ cd "$ROOT_DIR"
 
 echo "==> Putting ci/.clang-tidy"
 cat << 'EOF' > ci/.clang-tidy
+# Clang-tidy file 
+# Gen by linter.sh (!!do not edit!!)
+# MaXOS, CC0
+
 Checks: >
   #-*,
   bugprone-*,
