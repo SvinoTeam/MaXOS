@@ -1,0 +1,56 @@
+[1/29] Processing file /home/levvashuck/MaXOS/kernel/vfs.c.
+[2/29] Processing file /home/levvashuck/MaXOS/kernel/ps2.c.
+[3/29] Processing file /home/levvashuck/MaXOS/kernel/sha512.c.
+[4/29] Processing file /home/levvashuck/MaXOS/kernel/console.c.
+1 warning generated.
+[5/29] Processing file /home/levvashuck/MaXOS/kernel/pmm.c.
+1 warning generated.
+[6/29] Processing file /home/levvashuck/MaXOS/kernel/initramfs.c.
+2 warnings generated.
+[7/29] Processing file /home/levvashuck/MaXOS/kernel/shell.c.
+13 warnings generated.
+[8/29] Processing file /home/levvashuck/MaXOS/kernel/users.c.
+13 warnings generated.
+[9/29] Processing file /home/levvashuck/MaXOS/kernel/fs/ext/ext2.c.
+13 warnings generated.
+[10/29] Processing file /home/levvashuck/MaXOS/kernel/loader.c.
+13 warnings generated.
+[11/29] Processing file /home/levvashuck/MaXOS/kernel/pit.c.
+13 warnings generated.
+[12/29] Processing file /home/levvashuck/MaXOS/kernel/rtc.c.
+13 warnings generated.
+[13/29] Processing file /home/levvashuck/MaXOS/kernel/drivers/blk/atapio.c.
+15 warnings generated.
+[14/29] Processing file /home/levvashuck/MaXOS/kernel/sched/scheduler.c.
+15 warnings generated.
+[15/29] Processing file /home/levvashuck/MaXOS/kernel/font.c.
+15 warnings generated.
+[16/29] Processing file /home/levvashuck/MaXOS/kernel/printf.c.
+15 warnings generated.
+[17/29] Processing file /home/levvashuck/MaXOS/kernel/heap.c.
+15 warnings generated.
+[18/29] Processing file /home/levvashuck/MaXOS/kernel/cpuid.c.
+15 warnings generated.
+[19/29] Processing file /home/levvashuck/MaXOS/kernel/panic.c.
+16 warnings generated.
+[20/29] Processing file /home/levvashuck/MaXOS/kernel/arch/x86_64/lib/pic.c.
+16 warnings generated.
+[21/29] Processing file /home/levvashuck/MaXOS/kernel/arch/x86_64/lib/msr.c.
+16 warnings generated.
+[22/29] Processing file /home/levvashuck/MaXOS/kernel/arch/x86_64/entry/entryX64.c.
+18 warnings generated.
+[23/29] Processing file /home/levvashuck/MaXOS/kernel/arch/x86_64/entry/syscall.c.
+18 warnings generated.
+[24/29] Processing file /home/levvashuck/MaXOS/kernel/arch/x86_64/idt.c.
+19 warnings generated.
+[25/29] Processing file /home/levvashuck/MaXOS/kernel/arch/x86_64/tss.c.
+19 warnings generated.
+[26/29] Processing file /home/levvashuck/MaXOS/kernel/kernel.c.
+20 warnings generated.
+[27/29] Processing file /home/levvashuck/MaXOS/kernel/string.c.
+20 warnings generated.
+[28/29] Processing file /home/levvashuck/MaXOS/userspace/lib/stdio.c.
+20 warnings generated.
+[29/29] Processing file /home/levvashuck/MaXOS/userspace/edit.c.
+22 warnings generated.
+Suppressed 22 warnings (22 with check filters).
