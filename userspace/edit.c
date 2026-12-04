@@ -375,19 +375,19 @@ static int load_file(const char *p) {
     int n = 0; int normalized = 0;
     for (int i = 0; i < (int)size; i++) {
         unsigned char c = (unsigned char)text[i];
-        if (c == 0 || (c < 32 && c != '\n' && c != '\t' && c != '\r')) {
+        //if (c == 0 || (c < 32 && c != '\n' && c != '\t' && c != '\r')) {
         	// if user open binary file
-            set_message("Warning: opening a binary file"); 
-            return -1;
-        }
-        if(c == '\r') {
-            if (i + 1 < (int)size && text[i + 1] == '\n') { 
-            	normalized = 1; 
-            	continue; 
-            }
-            set_message("Warning: unsupport cr in line end"); 
-            return -1;
-        }
+            //set_message("Warning: opening a binary file"); 
+            //return -1;
+        //}
+        //if(c == '\r') {
+            //if (i + 1 < (int)size && text[i + 1] == '\n') { 
+            	//normalized = 1; 
+            	//continue; 
+            //}
+            //set_message("Warning: unsupport cr in line end"); 
+            //return -1;
+        //}
         text[n++] = (char)c;
     }
     text_len = n; text[n] = 0; cursor = 0; dirty = normalized; path[0] = 0;

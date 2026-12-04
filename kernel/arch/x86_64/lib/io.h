@@ -35,8 +35,17 @@ static inline void io_wait(void)
     outb(0x80, 0);
 }
 
-static inline void cli(void) { __asm__ volatile("cli"); }
-static inline void sti(void) { __asm__ volatile("sti"); }
-static inline void hlt(void) { __asm__ volatile("hlt"); }
+// shut the fuck up interrups
+static inline void cli(void) { 
+	__asm__ volatile("cli"); 
+}
+// let's go interrupts
+static inline void sti(void) { 
+	__asm__ volatile("sti"); 
+}
+// shut the fuck up cpu
+static inline void hlt(void) { 
+	__asm__ volatile("hlt");
+}
 
 #endif

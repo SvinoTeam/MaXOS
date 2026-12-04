@@ -15,6 +15,7 @@
 #include "loader.h"
 #include "sched/scheduler.h"
 #include "users.h"
+#include "drivers/sound/pcspk.h"
 
 #define PROMPT_MAX  128
 static char PROMPT[PROMPT_MAX];
@@ -256,6 +257,16 @@ static int c_help(int argc, char **argv) {
     for (int i = 0; i < ncmds; i++)
         kprintf("  %-10s %s\n", cmds[i].name, cmds[i].help);
     return 0;
+}
+
+static int c_beep(int argc, char **argv) {
+	uint32_t hz = (argc > 1) ? (uint32_t)atoi(argv[1]) : 750;
+	uint32_t ms = (argc > 2) ? (uint32_t)atoi(argv[2]) : 200;
+	if (ms > 5000) {
+		ms = 5000;
+	}
+	pcspk_beep(hz,ms);
+	return 0;
 }
 
 static int c_echo(int argc, char **argv) {
@@ -1042,6 +1053,7 @@ void shell_init(void) {
     shell_register("logout", "log out and show login prompt\t", c_logout);
     shell_register("ps", "view all processes", c_ps);
     shell_register("edit", "text editor: edit [file]", c_edit);
+    shell_register("beep", "BEEP BEEP BE-", c_beep);
 }
 
 

@@ -25,6 +25,7 @@ else
 	exit 1
 fi
 echo "Using privilege tool: ${PRIV_CMD:-"(none, already root)"}"
+echo "!!! -THIS PROGRAM WILL BE UPDATE SYSTEM- !!!"
 
 case "$DISTRO_ID" in
 	ubuntu|debian|linuxmint)

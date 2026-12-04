@@ -108,6 +108,7 @@ start:
 	jne vbe_fail
 	mov si, [es:14] ; XXX/TODO: потом чекнуть в gdb че там [1]
 	mov bx, [es:16] ; XXX/TODO: потом чекнуть в gdb че там [2]
+	; я чекнул там все круто
 	xor bp,bp
 	mov word [pick_mode], 0xFFFF
 
@@ -544,6 +545,8 @@ fault_common:
 	push rcx
 	push rdx
 	push rsi
+	mov rsi, exc_msg0 ; msg
+	call put_str
 	mov rsi, exc_msg1
 	call put_str
 	mov rax, [rsp + 4*8 + 0]     ; vector
@@ -612,10 +615,11 @@ put_hex:
 	pop rax
 	ret
 
-exc_msg1: db 13,10,"[KERNEL PANIC] exception vec=0x",0
-exc_msg2: db "+++ err=0x",0
-exc_msg3: db "+++ rip=0x",0
-exc_msg4: db "+++ cr2=0x",0
+exc_msg0: db 13,10,"-- check regs in gdb --",0
+exc_msg1: db "exception vec=0x",0
+exc_msg2: db "err=0x",0
+exc_msg3: db "rip=0x",0
+exc_msg4: db "cr2=0x",0
 
 ; --- INTERRUPT TABLE ---
 align 8
