@@ -3,7 +3,7 @@
  * 7/11/26 MaXOS -- ext2 driver main file 
 */
 #include "ext2.h"
-#include "../../drivers/blk/atapio.h"
+#include "../../drivers/blk/ata/atapio.h"
 #include "../../printf.h"
 #include "../../string.h"
 

@@ -285,9 +285,11 @@ static void render_help(void) {
         "",
         "Press any key to return."
     };
-    /* 
+    /*
+    * THIS*CODE*BY*TERRY*A.*DAVIS
     * I'm King Terry the Terrible.
 	* The CIA will be executed will an A10 gun, the fist of God.
+	* -- (C) Terry A. Davis about my code
     */
     int n = (int)(sizeof(h) / sizeof(h[0]));
     int start = 2;
@@ -638,7 +640,7 @@ int editor_main(int argc, char **argv) {
     }
     clear_buffer();
     set_message("Ready");
-	// if arguments is null
+	// if arguments is null (!!OMG!!)
     if (argc > 2) { 
     	out("Usage: edit [file]\r\n"); 
     	os_exit(1); 

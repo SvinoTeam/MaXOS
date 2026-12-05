@@ -12,7 +12,7 @@
 #include "panic.h"
 #include "heap.h"
 #include "pmm.h"
-#include "drivers/blk/atapio.h"
+#include "drivers/blk/ata/atapio.h"
 #include "fs/ext/ext2.h"
 #include "arch/x86_64/tss.h"
 #include "arch/x86_64/lib/msr.h"

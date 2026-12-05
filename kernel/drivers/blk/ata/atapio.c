@@ -1,7 +1,7 @@
 #include "atapio.h"
-#include "../../arch/x86_64/lib/io.h"
-#include "../../printf.h"
-#include "../../string.h"
+#include "../../../arch/x86_64/lib/io.h"
+#include "../../../printf.h"
+#include "../../../string.h"
 
 
 static int drive_count = 0;
