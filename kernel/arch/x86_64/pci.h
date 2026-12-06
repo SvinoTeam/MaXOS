@@ -50,7 +50,7 @@ uint32_t PciConfigRead(uint8_t bus, uint8_t devices, uint8_t func, uint8_t offse
 void PciConfigWrite(uint8_t bus, uint8_t devices, uint8_t func, uint8_t offset, uint32_t value);
 
 // utilities
-const char* PciVendorName(uint16_t vendor_id);
+const char* PciDbName(uint16_t vendor_id);
 const char* PciClassName(uint16_t class_code);
 
 #endif // PCI_H 

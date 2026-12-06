@@ -19,6 +19,7 @@
 #include "arch/x86_64/entry/entryX64.h"
 #include "sched/scheduler.h"
 #include "users.h"
+#include "arch/x86_64/pci.h"
 
 extern uint8_t _initramfs_start[];
 extern uint8_t _initramfs_end[];
@@ -79,6 +80,7 @@ void kmain(void) {
     sti();
     scheduler_init();
     spawn_task(idle_task_func, 1, 0);
+    pci_init();
     //kprintf("The scheduler is fine; proceeding with the rest of the initialization...\n");
     tss_init();
     syscall_init();
