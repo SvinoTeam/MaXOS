@@ -9,7 +9,6 @@ Also thanks for: github.com/Master-Kaban.
 # Navigation
 
 ```
-➜  MaXOS git:(main) ✗ tree
 .
 ├── boot # boot-loader files
 │   ├── boot.asm # load stage2.asm via dap
